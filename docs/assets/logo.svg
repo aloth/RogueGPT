@@ -1,0 +1,15 @@
+<!-- Copyright (c) 2026 Alexander Loth. All Rights Reserved. See LICENSE.md -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="roguegpt-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#27272a"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#roguegpt-bg)"/>
+  <path d="M18.6 18.6A19 19 0 0 1 45.4 18.6" stroke="#fb923c" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M45.4 45.4A19 19 0 0 1 18.6 45.4" stroke="#fb923c" stroke-width="3.4" stroke-linecap="round"/>
+  <path d="M13 32H18M46 32H51" stroke="#f97316" stroke-width="3" stroke-linecap="round"/>
+  <path d="M32 18L35.4 28.6L46 32L35.4 35.4L32 46L28.6 35.4L18 32L28.6 28.6L32 18Z" fill="#ffffff"/>
+  <circle cx="32" cy="32" r="3.4" fill="#fb923c"/>
+</svg>

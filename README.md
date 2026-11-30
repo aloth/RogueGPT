@@ -1,4 +1,4 @@
-# RogueGPT: A Controlled Stimulus Generation Framework for News Authenticity Research
+# <img src="docs/assets/logo.svg" alt="" width="34" align="absmiddle"> RogueGPT: A Controlled Stimulus Generation Framework for News Authenticity Research
 
 [![JOSS](https://joss.theoj.org/papers/10.21105/joss.11219/status.svg)](https://doi.org/10.21105/joss.11219)
 [![PyPI](https://img.shields.io/pypi/v/roguegpt)](https://pypi.org/project/roguegpt/)
@@ -495,7 +495,7 @@ For substantial changes, please open an issue first.
 
 ## License
 
-This project is licensed under the GNU General Public License v3.0. See [LICENSE](LICENSE) for details.
+This project is licensed under the GNU General Public License v3.0. See [LICENSE](LICENSE) for details. Project name and brand assets: [All Rights Reserved](docs/assets/LICENSE.md).
 
 ## Acknowledgments
 

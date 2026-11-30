@@ -9,6 +9,13 @@
     "id": "775684228"
   },
   "websiteUrl": "https://aloth.github.io/RogueGPT/",
+  "icons": [
+    {
+      "src": "https://aloth.github.io/RogueGPT/assets/logo.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
   "version": "1.5.0",
   "packages": [
     {
