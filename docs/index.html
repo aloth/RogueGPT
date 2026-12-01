@@ -3,15 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RogueGPT: Controlled AI News Stimulus Generation for Misinformation Research</title>
-<meta name="description" content="RogueGPT is a modular multi-model framework for generating controllable AI news stimuli for misinformation research. Agent-based simulation seeding, red-teaming and human-perception studies across GPT-4, LLaMA, Mistral and DeepSeek, multilingual with full provenance.">
+<title>RogueGPT: Controlled AI News Stimulus Generation</title>
+<meta name="description" content="Modular multi-model framework for controllable AI news stimuli in misinformation research. Multilingual, full provenance, CLI and MCP server.">
 <link rel="canonical" href="https://aloth.github.io/RogueGPT/">
 <meta property="og:title" content="RogueGPT: Controlled AI News Stimulus Generation">
 <meta property="og:description" content="Modular multi-model framework for reproducible AI news stimuli. Agent-based simulation, red-teaming and human-perception research. The generator half of the JudgeGPT pipeline.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aloth.github.io/RogueGPT/">
-<meta property="og:image" content="https://raw.githubusercontent.com/aloth/RogueGPT/main/figures/roguegpt-ai-fake-news-generation-pipeline-wide.png">
+<meta property="og:image" content="https://aloth.github.io/RogueGPT/assets/social-preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RogueGPT: Controlled AI News Stimulus Generation">
+<meta name="twitter:description" content="Modular multi-model framework for controllable AI news stimuli in misinformation research. CLI and MCP server.">
+<meta name="twitter:image" content="https://aloth.github.io/RogueGPT/assets/social-preview.jpg">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <script type="application/ld+json">
 {
@@ -23,13 +26,14 @@
   "runtimePlatform": "Python 3",
   "operatingSystem": "Cross-platform",
   "author": { "@type": "Person", "name": "Alexander Loth", "url": "https://alexloth.com/" },
-  "image": "https://raw.githubusercontent.com/aloth/RogueGPT/main/figures/roguegpt-ai-fake-news-generation-pipeline-wide.png",
+  "image": "https://aloth.github.io/RogueGPT/assets/social-preview.jpg",
   "description": "RogueGPT is a modular multi-model framework for generating controllable AI news stimuli for misinformation research. Agent-based simulation seeding, red-teaming and human-perception studies across multiple LLM families, multilingual with full provenance.",
   "url": "https://aloth.github.io/RogueGPT/",
   "codeRepository": "https://github.com/aloth/RogueGPT",
   "downloadUrl": "https://pypi.org/project/roguegpt/",
   "license": "https://www.gnu.org/licenses/gpl-3.0",
   "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "identifier": "https://doi.org/10.21105/joss.11219",
   "citation": [
     { "@type": "ScholarlyArticle", "name": "RogueGPT: A Controlled Stimulus Generation Framework for News Authenticity Research", "url": "https://doi.org/10.21105/joss.11219" },
@@ -42,18 +46,30 @@
 }
 </script>
 <style>
-:root{--ink:#15161f;--muted:#565766;--accent:#e76f51;--bg:#f7f7fa;--card:#fff}
+:root{--ink:#18181b;--muted:#52525b;--accent:#ea580c;--bg:#f7f7fa;--card:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
 .wrap{max-width:880px;margin:0 auto;padding:0 24px}
-.hero{text-align:center;padding:80px 24px 40px}
-.hero-badge{display:inline-flex;gap:6px;background:#fff;border-radius:20px;padding:6px 16px;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:24px;border:1px solid #e2e8f0}
-h1{font-size:42px;line-height:1.15;margin-bottom:16px;letter-spacing:-1px}
+.hero{text-align:center;padding:42px 24px 36px}
+.hero-pipe{display:inline-flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:18px;padding:7px 14px;background:#fff;border:1px solid #e4e4e7;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.hero-pipe a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink)}
+.hero-pipe a:hover{color:var(--accent)}
+.hero-pipe img{width:20px;height:20px;border-radius:5px;display:block}
+.hero-pipe .arr{color:#a1a1aa;font-weight:400}
+h1{font-size:clamp(30px,5.6vw,42px);line-height:1.14;margin-bottom:12px;letter-spacing:-1px}
 h1 span{color:var(--accent)}
-.hero p.lead{font-size:19px;color:var(--muted);max-width:660px;margin:0 auto 28px}
-.btn{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:16px;padding:14px 30px;border-radius:12px;text-decoration:none;margin:4px}
-.btn.alt{background:var(--accent)}
-.hero-image{max-width:100%;margin-top:44px;border-radius:16px}
+.hero p.lead{font-size:clamp(15.5px,2.2vw,18px);color:var(--muted);max-width:620px;margin:0 auto 16px}
+.hero-cta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;font-weight:700;font-size:15px;padding:11px 24px;border-radius:12px;text-decoration:none}
+.btn.alt{background:#fff;color:var(--ink);border:1.5px solid #d4d4d8}
+.hero-image{max-width:100%;margin-top:34px;border-radius:16px}
+.hero-terminal{max-width:660px;width:100%;margin:22px auto 0;background:#18181b;border:1px solid #27272a;border-radius:14px;overflow:hidden;text-align:left;box-shadow:0 18px 46px rgba(9,9,11,0.18)}
+.hero-term-bar{background:#27272a;padding:9px 14px;display:flex;align-items:center;gap:7px}
+.hero-term-dot{width:10px;height:10px;border-radius:50%}
+.hero-term-bar span{flex:1;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:#a1a1aa}
+.hero-term-body{padding:14px 18px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.65;color:#f4f4f5;overflow-x:auto}
+.hero-term-body .p{color:#fb923c}.hero-term-body .k{color:#93c5fd}.hero-term-body .s{color:#fde68a}.hero-term-body .m{color:#a1a1aa}
+@media(max-width:600px){.hero{padding:32px 16px 28px}.hero-term-body{font-size:11.5px;padding:12px 14px}.hero-pipe{border-radius:14px;padding:7px 12px;font-size:12px;gap:7px}}
 .features{padding:40px 0}
 .features h2{text-align:center;font-size:30px;margin-bottom:8px}
 .subtitle{text-align:center;color:var(--muted);margin-bottom:38px}
@@ -69,8 +85,9 @@ h1 span{color:var(--accent)}
 .cite{max-width:680px;margin:0 auto 44px;padding:26px 28px;background:var(--card);border-radius:16px;border:1px solid #e8edf3}
 .cite h2{font-size:22px;margin-bottom:6px;text-align:center}
 .cite p{font-size:15px;color:var(--muted);text-align:center;margin-bottom:16px}
-.install{max-width:520px;margin:18px auto 6px;text-align:left}
-.install pre{background:var(--card);border-radius:10px;padding:14px 16px;overflow-x:auto;font-size:14px;line-height:1.6;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.install{max-width:480px;margin:18px auto 6px;text-align:left}
+.install pre{background:var(--card);border:1px solid #e4e4e7;border-radius:10px;padding:13px 15px;overflow-x:auto;font-size:13.5px;line-height:1.6;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word}
+@media(max-width:600px){.hero{padding:40px 18px 28px}.install pre{font-size:12.5px}}
 .cite pre{background:var(--bg);border-radius:10px;padding:16px;overflow-x:auto;font-size:13px;line-height:1.5;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .hero-logo{width:64px;height:64px;border-radius:16px;margin:0 auto 16px;display:block;box-shadow:0 10px 26px rgba(9,9,11,0.22)}
 footer{text-align:center;padding:40px 24px;color:var(--muted);font-size:14px;border-top:1px solid #e8edf3}
@@ -81,15 +98,37 @@ footer a{color:var(--accent);text-decoration:none}
 
 <section class="hero">
   <img src="assets/logo.svg" alt="RogueGPT logo" class="hero-logo" width="64" height="64">
-  <div class="hero-badge">🧪 Multi-model · Multilingual · Full provenance</div>
+  <div class="hero-pipe" aria-label="Research pipeline">
+    <a href="https://aloth.github.io/cred-1/"><img src="https://aloth.github.io/cred-1/assets/logo.svg" alt="" width="20" height="20">CRED-1</a>
+    <span class="arr">&rarr;</span>
+    <a href="https://aloth.github.io/RogueGPT/"><img src="assets/logo.svg" alt="" width="20" height="20">RogueGPT</a>
+    <span class="arr">&rarr;</span>
+    <a href="https://aloth.github.io/JudgeGPT/"><img src="https://aloth.github.io/JudgeGPT/assets/logo.svg" alt="" width="20" height="20">JudgeGPT</a>
+  </div>
   <h1>Controlled AI news stimuli,<br><span>built for research.</span></h1>
-  <p class="lead">RogueGPT is a modular, model-agnostic framework for generating diverse, reproducible AI news stimuli under controlled experimental conditions - connecting static text generation with agent-based simulation of misinformation diffusion.</p>
+  <p class="lead">Modular, model-agnostic framework for generating reproducible AI news stimuli under controlled experimental conditions - connecting static generation with agent-based simulation.</p>
   <p><a href="https://doi.org/10.21105/joss.11219"><img src="https://joss.theoj.org/papers/10.21105/joss.11219/status.svg" alt="Published in the Journal of Open Source Software: 10.21105/joss.11219" height="20"></a></p>
-  <a href="https://github.com/aloth/RogueGPT" class="btn">View on GitHub</a>
-  <a href="https://doi.org/10.21105/joss.11219" class="btn alt">Read the Paper</a>
-  <div class="install"><pre>pip install roguegpt
-pip install "roguegpt[mcp]"   # with the MCP server</pre></div>
-  <img src="https://raw.githubusercontent.com/aloth/RogueGPT/main/figures/roguegpt-ai-fake-news-generation-pipeline-wide.png" alt="RogueGPT controlled AI stimulus generation pipeline for fake news research" class="hero-image" loading="eager">
+  <div class="hero-cta">
+    <a href="https://github.com/aloth/RogueGPT" class="btn">View on GitHub</a>
+    <a href="https://doi.org/10.21105/joss.11219" class="btn alt">Read the Paper</a>
+  </div>
+  <div class="hero-terminal" aria-label="RogueGPT install and provenance output example">
+    <div class="hero-term-bar">
+      <div class="hero-term-dot" style="background:#f87171"></div>
+      <div class="hero-term-dot" style="background:#fbbf24"></div>
+      <div class="hero-term-dot" style="background:#34d399"></div>
+      <span>roguegpt CLI &middot; MCP Server</span>
+    </div>
+    <div class="hero-term-body">
+      <div><span class="p">$</span> pip install roguegpt <span class="m"># or "roguegpt[mcp]"</span></div>
+      <div style="margin-top:6px"><span class="p">$</span> roguegpt retrieve --model gpt-4o --lang en --limit 1 --json</div>
+      <div class="m">{</div>
+      <div>&nbsp;&nbsp;<span class="k">"model"</span>: <span class="s">"gpt-4o"</span>, <span class="k">"language"</span>: <span class="s">"en"</span>, <span class="k">"style"</span>: <span class="s">"bbc"</span>,</div>
+      <div>&nbsp;&nbsp;<span class="k">"format"</span>: <span class="s">"headline"</span>, <span class="k">"source_type"</span>: <span class="s">"machine"</span>,</div>
+      <div>&nbsp;&nbsp;<span class="k">"provenance"</span>: <span class="s">"prompt_engine.json#v1.5"</span></div>
+      <div class="m">}</div>
+    </div>
+  </div>
 </section>
 
 <section class="features wrap">

@@ -8,12 +8,12 @@
 [![License](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 <p align="center">
-  <img src="figures/roguegpt-ai-fake-news-generation-pipeline-wide.png" alt="RogueGPT - Controlled AI stimulus generation pipeline for fake news research" width="700">
+  <img src="https://aloth.github.io/RogueGPT/assets/social-preview.jpg" alt="RogueGPT - Controlled AI stimulus generation pipeline and CLI showcase" width="760">
 </p>
 
 > **If RogueGPT is useful for your research, please [cite the JOSS paper](#citation) and star the repository.** GitHub's "Cite this repository" button in the sidebar gives the reference in APA and BibTeX.
 
-**Install:** `pip install roguegpt`, or `pip install "roguegpt[mcp]"` with the MCP server. See [Installation](#installation).
+**Install:** `pip install roguegpt`, or `pip install "roguegpt[mcp]"` with the MCP server. See [Installation](#installation) or the **[project website](https://aloth.github.io/RogueGPT/)**.
 
 ## What This Is
 

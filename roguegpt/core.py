@@ -19,7 +19,7 @@ from pymongo.server_api import ServerApi
 try:  # installed as a package -> single source of truth is pyproject.toml
     __version__ = _pkg_version("roguegpt")
 except PackageNotFoundError:  # running from a plain source checkout
-    __version__ = "1.5.0"
+    __version__ = "1.5.1"
 
 def _find_config() -> str:
     """Locate prompt_engine.json, which ships inside the roguegpt package."""

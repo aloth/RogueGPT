@@ -5,10 +5,14 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.5.1] - 2026-12-01
 
 ### Fixed
 - The `server.json` description was 103 characters long, and the MCP registry accepts at most 100, so the 1.5.0 release reached PyPI but not the registry. It is shortened, a test checks `server.json` against the registry limits and against `pyproject.toml`, and `publish.yml` can be started by hand to list a version that is already on PyPI.
+
+### Changed
+- **Install docs and project website** - README.md and docs/index.html show `pip install roguegpt` and `pip install "roguegpt[mcp]"` with clean mobile wrapping, link to the project website, and add the `CRED-1 -> RogueGPT -> JudgeGPT` pipeline strip and CLI stimulus terminal on the landing page.
+- **Project icon and metadata** - adds the vector project icon (`docs/assets/logo.svg`), brand license (`docs/assets/LICENSE.md`), MCP icon metadata in `server.json`, and updated README/social preview (`docs/assets/social-preview.jpg`) using an absolute URL so it renders on PyPI as well as GitHub.
 
 ## [1.5.0] - 2026-11-07
 
