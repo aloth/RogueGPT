@@ -4,6 +4,7 @@ CLI wrapper for RogueGPT core operations.
 Usage:
   roguegpt ingest --origin Machine --model openai_gpt-4o_2024-08-06 --content "..." --is-fake --lang en --prompt "..."
   roguegpt ingest --origin Human --outlet "NYT" --url "https://..." --content "..." --lang en
+  roguegpt ingest-rss [--langs de en fr es] [--per-feed 2] [--dry-run | --commit]
   roguegpt retrieve [--n 5] [--origin Machine] [--model ...] [--lang en] [--is-fake]
   roguegpt stats
   roguegpt models
@@ -90,6 +91,21 @@ def cmd_mcp(args):
     mcp_main()
 
 
+def cmd_ingest_rss(args):
+    """Fetch open-license RSS feeds and stage/insert copyright-compliant fragments."""
+    from roguegpt import weekly_ingest
+
+    dry_run = not args.commit or args.dry_run
+    result = weekly_ingest.run_ingestion(
+        langs=args.langs,
+        per_feed=args.per_feed,
+        active_days=args.active_days,
+        generate_ai=args.generate_ai,
+        dry_run=dry_run,
+    )
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+
+
 def main():
     parser = argparse.ArgumentParser(prog="roguegpt", description="RogueGPT CLI")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -106,6 +122,16 @@ def main():
     p_ingest.add_argument("--url", default="")
     p_ingest.add_argument("--lenient", action="store_true", default=False)
     p_ingest.set_defaults(func=cmd_ingest)
+
+    # ingest-rss
+    from roguegpt import weekly_ingest
+
+    p_rss = sub.add_parser(
+        "ingest-rss",
+        help="Fetch verified Creative Commons RSS feeds and stage or commit fragments",
+    )
+    weekly_ingest.add_cli_arguments(p_rss)
+    p_rss.set_defaults(func=cmd_ingest_rss)
 
     # retrieve
     p_retrieve = sub.add_parser("retrieve", help="Retrieve random fragments")

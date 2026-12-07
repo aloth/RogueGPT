@@ -115,6 +115,11 @@ celerybeat.pid
 
 # Environments
 .env
+.env.local
+.env*.local
+web/.env.local
+web/node_modules/
+web/.next/
 .venv
 env/
 venv/

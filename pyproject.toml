@@ -72,7 +72,7 @@ DOI            = "https://doi.org/10.5281/zenodo.20681920"
 packages = ["roguegpt"]
 
 [tool.setuptools.package-data]
-roguegpt = ["prompt_engine.json"]
+roguegpt = ["prompt_engine.json", "open_license_feeds.json"]
 
 # ── pytest ───────────────────────────────────────────────────────────────────
 [tool.pytest.ini_options]
