@@ -1,12 +1,14 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   Activity,
   BarChart3,
   BookOpen,
   FilePlus2,
   Github,
+  LogOut,
   Sparkles,
 } from "lucide-react";
 import CorpusDashboard from "@/components/CorpusDashboard";
@@ -28,8 +30,10 @@ interface HealthInfo {
 }
 
 export default function StudioShell({ config }: StudioShellProps) {
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState<TabId>("generator");
   const [health, setHealth] = useState<HealthInfo | null>(null);
+  const [signingOut, setSigningOut] = useState(false);
   const [injectedSeed, setInjectedSeed] = useState<{
     text: string;
     languageCode?: string;
@@ -69,6 +73,19 @@ export default function StudioShell({ config }: StudioShellProps) {
   const handleSeedGenerator = (text: string, languageCode?: string) => {
     setInjectedSeed({ text, languageCode, nonce: Date.now() });
     switchTab("generator");
+  };
+
+  const handleSignOut = async () => {
+    if (signingOut) return;
+    setSigningOut(true);
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+    } catch {
+      // Proceed to login screen even if network call fails
+    } finally {
+      router.replace("/login");
+      router.refresh();
+    }
   };
 
   const tabs: Array<{
@@ -189,6 +206,19 @@ export default function StudioShell({ config }: StudioShellProps) {
               <Github className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Repo</span>
             </a>
+
+            <button
+              type="button"
+              onClick={handleSignOut}
+              disabled={signingOut}
+              title="Sign out of RogueGPT 2.0"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-[#111114] px-2.5 py-1.5 text-xs text-zinc-300 transition hover:border-orange-500/40 hover:bg-orange-500/10 hover:text-orange-200 disabled:opacity-50 cursor-pointer"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">
+                {signingOut ? "Signing out…" : "Sign Out"}
+              </span>
+            </button>
           </div>
         </div>
 
@@ -252,10 +282,10 @@ export default function StudioShell({ config }: StudioShellProps) {
             <span>
               Rights / Takedown inquiries:{" "}
               <a
-                href="mailto:home@alexloth.com"
+                href="mailto:support@alexloth.com"
                 className="font-mono text-zinc-400 hover:text-orange-300 underline decoration-zinc-700 underline-offset-2"
               >
-                home@alexloth.com
+                support@alexloth.com
               </a>
             </span>
           </div>
