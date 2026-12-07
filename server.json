@@ -16,13 +16,13 @@
       "sizes": ["any"]
     }
   ],
-  "version": "1.5.1",
+  "version": "2.0.0",
   "packages": [
     {
       "registryType": "pypi",
       "registryBaseUrl": "https://pypi.org",
       "identifier": "roguegpt",
-      "version": "1.5.1",
+      "version": "2.0.0",
       "runtimeHint": "uvx",
       "runtimeArguments": [
         {

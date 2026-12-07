@@ -32,3 +32,58 @@ def test_expected_tools_are_defined():
 
     assert callable(mcp_server.ingest_fragment)
     assert callable(mcp_server.retrieve_fragments)
+
+
+def test_ingest_fragment_forwards_optional_license_fields(monkeypatch):
+    from roguegpt import mcp_server
+
+    captured = {}
+
+    def fake_save_fragment(fragment, strict_model=True):
+        captured["fragment"] = fragment
+        captured["strict_model"] = strict_model
+        return {"fragment_id": "abc123", "warnings": []}
+
+    monkeypatch.setattr(mcp_server.core, "save_fragment", fake_save_fragment)
+
+    result = mcp_server.ingest_fragment(
+        content="Verified open-license report.",
+        origin="Human",
+        is_fake=False,
+        iso_language="en",
+        human_outlet="Global Voices (EN)",
+        human_url="https://globalvoices.org/example",
+        license="CC BY 3.0",
+        license_url="https://creativecommons.org/licenses/by/3.0/",
+        attribution="Jane Doe / Global Voices (CC BY 3.0)",
+        public_display_allowed=True,
+    )
+
+    assert result["status"] == "ok"
+    assert captured["fragment"]["License"] == "CC BY 3.0"
+    assert captured["fragment"]["LicenseURL"] == "https://creativecommons.org/licenses/by/3.0/"
+    assert captured["fragment"]["Attribution"] == "Jane Doe / Global Voices (CC BY 3.0)"
+    assert captured["fragment"]["PublicDisplayAllowed"] is True
+
+
+def test_ingest_fragment_omits_optional_license_fields_by_default(monkeypatch):
+    from roguegpt import mcp_server
+
+    captured = {}
+
+    def fake_save_fragment(fragment, strict_model=True):
+        captured["fragment"] = fragment
+        return {"fragment_id": "def456", "warnings": []}
+
+    monkeypatch.setattr(mcp_server.core, "save_fragment", fake_save_fragment)
+
+    result = mcp_server.ingest_fragment(
+        content="Synthetic test fragment.",
+        origin="Machine",
+        is_fake=True,
+        machine_model="openai_gpt-4o_2024-08-06",
+    )
+
+    assert result["status"] == "ok"
+    for field in ("License", "LicenseURL", "Attribution", "PublicDisplayAllowed"):
+        assert field not in captured["fragment"]

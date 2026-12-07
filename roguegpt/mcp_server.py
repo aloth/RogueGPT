@@ -37,6 +37,10 @@ def ingest_fragment(
     human_outlet: str = "",
     human_url: str = "",
     strict_model: bool = True,
+    license: str = "",
+    license_url: str = "",
+    attribution: str = "",
+    public_display_allowed: bool | None = None,
 ) -> dict[str, Any]:
     """
     Ingest a news fragment into the RogueGPT dataset.
@@ -51,11 +55,15 @@ def ingest_fragment(
         human_outlet: Publishing outlet name for Human origin (required if Human).
         human_url: Source URL for Human origin (recommended).
         strict_model: If True, reject unknown model names. If False, warn but allow.
+        license: Optional license identifier (e.g. "CC BY 4.0", "CC0 1.0").
+        license_url: Optional URL to the license text.
+        attribution: Optional attribution string for public display.
+        public_display_allowed: Optional boolean flag indicating whether public display is permitted.
 
     Returns:
         {"fragment_id": str, "warnings": list[str]} on success.
     """
-    fragment = {
+    fragment: dict[str, Any] = {
         "Content": content,
         "Origin": origin,
         "IsFake": is_fake,
@@ -66,6 +74,14 @@ def ingest_fragment(
         "HumanURL": human_url,
         "IngestedVia": "mcp",
     }
+    if license:
+        fragment["License"] = license
+    if license_url:
+        fragment["LicenseURL"] = license_url
+    if attribution:
+        fragment["Attribution"] = attribution
+    if public_display_allowed is not None:
+        fragment["PublicDisplayAllowed"] = public_display_allowed
 
     try:
         result = core.save_fragment(fragment, strict_model=strict_model)

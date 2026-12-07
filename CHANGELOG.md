@@ -5,6 +5,18 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] - 2026-12-07
+
+### Added
+- **RogueGPT 2.0 Web Studio (`web/`):** Next.js 15 (React 19, TypeScript, Tailwind CSS v4) Stimulus Studio and Corpus Observatory deployed at `https://roguegpt.alexloth.com` (linked from `https://aloth.github.io/RogueGPT/`), protected by an Edge Auth Gate, with a multi-stage standalone `web/Dockerfile` for Docker and Azure Container Apps.
+- **Verified open-license RSS ingestion (`roguegpt ingest-rss` / `roguegpt/weekly_ingest.py`):** Single-writer ingestion pipeline fetching human-written news excerpts strictly from 10 verified Creative Commons RSS/Atom feeds (`roguegpt/open_license_feeds.json`) across EN/DE/FR/ES, stripping media/boilerplate HTML, attaching explicit license/attribution/public-display metadata, and optionally generating matched AI counterparts from neutral topic seeds.
+- **MCP license metadata parameters:** `ingest_fragment` in `roguegpt/mcp_server.py` now accepts optional `license`, `license_url`, `attribution`, and `public_display_allowed` arguments while staying backward-compatible with v1 clients.
+- **Offline ingestion tests (`tests/test_weekly_ingest.py`)** and a **Node 22 CI web job** (`npm ci && npm run typecheck && npm run build`) in `.github/workflows/ci.yml`.
+
+### Changed
+- Package version bumped consistently to `2.0.0` across `pyproject.toml`, `server.json`, `CITATION.cff` (`date-released: 2026-12-07`), and `roguegpt/core.py`.
+- `README.md` documents the RogueGPT 2.0 Web Studio (`web/`), Edge Auth Gate, Corpus Observatory, `roguegpt ingest-rss`, Docker / Azure Container Apps deployment, `support@alexloth.com`, and the frozen `v1-streamlit` archival branch.
+
 ## [1.5.1] - 2026-12-01
 
 ### Fixed
@@ -137,6 +149,9 @@ This release closes the remaining review items from both reviewers. The sampling
 ### Added
 - Initial stable release: controlled AI news stimulus generation for JudgeGPT.
 
+[2.0.0]: https://github.com/aloth/RogueGPT/releases/tag/v2.0.0
+[1.5.1]: https://github.com/aloth/RogueGPT/releases/tag/v1.5.1
+[1.5.0]: https://github.com/aloth/RogueGPT/releases/tag/v1.5.0
 [1.4.2]: https://github.com/aloth/RogueGPT/releases/tag/v1.4.2
 [1.4.1]: https://github.com/aloth/RogueGPT/releases/tag/v1.4.1
 [1.4.0]: https://github.com/aloth/RogueGPT/releases/tag/v1.4.0

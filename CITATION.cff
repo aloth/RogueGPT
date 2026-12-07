@@ -2,8 +2,8 @@ cff-version: 1.2.0
 title: "RogueGPT: A Controlled Stimulus Generation Framework for News Authenticity Research"
 message: "If you use RogueGPT, please cite the JOSS paper below. If you use the generated stimulus corpus, please also cite the dataset version you worked with (concept doi:10.5281/zenodo.18703137)."
 type: software
-version: "1.5.1"
-date-released: "2026-12-01"
+version: "2.0.0"
+date-released: "2026-12-07"
 license: GPL-3.0-or-later
 repository-code: "https://github.com/aloth/RogueGPT"
 doi: "10.5281/zenodo.20681920"
@@ -12,8 +12,10 @@ abstract: >
   RogueGPT is a controlled stimulus generation framework for AI news authenticity
   research. It provides systematic, reproducible generation of multilingual news
   fragments across multiple large language models, journalistic styles, and content
-  formats, together with a MongoDB-backed corpus, a CLI, a Streamlit web interface,
-  and a Model Context Protocol (MCP) server for AI agent integration.
+  formats, together with a MongoDB-backed corpus, a Next.js 2.0 Stimulus Studio
+  and Corpus Observatory, verified open-license RSS ingestion, a CLI, a legacy
+  Streamlit interface, and a Model Context Protocol (MCP) server for AI agent
+  integration.
 keywords:
   - fake-news
   - misinformation

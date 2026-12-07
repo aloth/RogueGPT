@@ -13,7 +13,17 @@
 
 > **If RogueGPT is useful for your research, please [cite the JOSS paper](#citation) and star the repository.** GitHub's "Cite this repository" button in the sidebar gives the reference in APA and BibTeX.
 
-**Install:** `pip install roguegpt`, or `pip install "roguegpt[mcp]"` with the MCP server. See [Installation](#installation) or the **[project website](https://aloth.github.io/RogueGPT/)**.
+**Install:** `pip install roguegpt`, or `pip install "roguegpt[mcp]"` with the MCP server. See [Installation](#installation), the **[project website](https://aloth.github.io/RogueGPT/)**, or the **[RogueGPT 2.0 Web Studio](https://roguegpt.alexloth.com)** (protected by an Edge Auth Gate).
+
+## RogueGPT 2.0 Web Studio & Open-License Ingestion
+
+RogueGPT 2.0 adds a **Next.js 15** Stimulus Studio and Corpus Observatory in `web/` alongside the Python CLI and MCP server:
+
+- **Stimulus Studio & Corpus Observatory (`web/`):** Interactive multi-model stimulus authoring, corpus inspection, and license compliance auditing deployed at **[roguegpt.alexloth.com](https://roguegpt.alexloth.com)** (linked from **[aloth.github.io/RogueGPT](https://aloth.github.io/RogueGPT/)**) behind an **Edge Auth Gate** so write and generation endpoints remain restricted to authorized researchers.
+- **Single-writer open-license RSS ingestion (`roguegpt ingest-rss`):** Fetches fresh human-written excerpts from 10 verified Creative Commons feeds (`roguegpt/open_license_feeds.json`) across English, German, French, and Spanish, validates them through `roguegpt.core`, stamps `License`, `LicenseURL`, `Attribution`, and `PublicDisplayAllowed: true`, and optionally generates matched synthetic AI counterparts from neutral topic seeds.
+- **Portable container deployment:** Includes a multi-stage standalone `web/Dockerfile` ready for local Docker runs or Azure Container Apps.
+- **Support / takedown contact:** For web app support or content removal requests, contact **[support@alexloth.com](mailto:support@alexloth.com)**.
+- **Legacy Streamlit archive (`v1-streamlit`):** The frozen 2026 Streamlit interface used during the original JOSS and WWW '26 studies is preserved on branch [`v1-streamlit`](https://github.com/aloth/RogueGPT/tree/v1-streamlit).
 
 ## What This Is
 
@@ -79,11 +89,13 @@ RogueGPT follows a three-layer architecture that separates data logic from inter
 
 | Component | Purpose |
 |:---|:---|
-| **`core.py`** | Data layer: schema validation, normalization, MongoDB CRUD operations. No UI dependencies. |
-| **`app.py`** | Streamlit web interface for interactive generation and manual data entry. |
-| **`cli.py`** | Command-line interface for scripted ingestion, retrieval, and dataset inspection. |
-| **`mcp_server.py`** | [Model Context Protocol](https://modelcontextprotocol.io/) server exposing `ingest_fragment` and `retrieve_fragments` as tools for AI agent integration. |
-| **`prompt_engine.json`** | Declarative configuration defining prompt templates, model identifiers, languages, styles, and formats. |
+| **`web/`** | RogueGPT 2.0 Next.js 15 Stimulus Studio & Corpus Observatory protected by an Edge Auth Gate, with `web/Dockerfile` for Docker / Azure Container Apps. |
+| **`roguegpt/core.py`** | Data layer: schema validation, normalization, MongoDB CRUD operations. No UI dependencies. |
+| **`roguegpt/weekly_ingest.py`** | Single-writer verified Creative Commons RSS/Atom ingestion pipeline (`roguegpt ingest-rss`) backed by `open_license_feeds.json`. |
+| **`roguegpt/cli.py`** | Command-line interface for scripted ingestion, open-license RSS sync, retrieval, and dataset inspection. |
+| **`roguegpt/mcp_server.py`** | [Model Context Protocol](https://modelcontextprotocol.io/) server exposing `ingest_fragment` (with optional license/attribution fields) and `retrieve_fragments` as tools for AI agent integration. |
+| **`app.py`** | Legacy Streamlit web interface preserved for 2026 study reproducibility (frozen on branch `v1-streamlit`). |
+| **`roguegpt/prompt_engine.json`** | Declarative configuration defining prompt templates, model identifiers, languages, styles, and formats. |
 
 ## Dataset
 
@@ -228,7 +240,23 @@ connection = "mongodb+srv://user:pass@cluster.mongodb.net/..."
 
 ## Usage
 
-### Web Interface (Streamlit)
+### Web Studio 2.0 (Next.js 15, Docker / Azure Container Apps)
+
+```bash
+cd web
+npm ci
+# Configure MONGODB_URI and Edge Auth Gate credentials in web/.env.local
+npm run dev
+```
+
+Or build and run via Docker (also used for Azure Container Apps):
+
+```bash
+docker build -t roguegpt-web ./web
+docker run -p 3000:3000 -e MONGODB_URI="mongodb+srv://..." roguegpt-web
+```
+
+### Legacy Web Interface (Streamlit, branch `v1-streamlit`)
 
 ```bash
 streamlit run app.py
@@ -246,6 +274,9 @@ python3 cli.py stats
 
 # List all configured model identifiers
 python3 cli.py models
+
+# Stage verified Creative Commons RSS feeds (dry-run by default; pass --commit to write)
+roguegpt ingest-rss --langs de en fr es --per-feed 2 --dry-run
 
 # Retrieve random fragments
 python3 cli.py retrieve --n 5 --origin Machine --model openai_gpt-4o_2024-08-06
@@ -365,8 +396,9 @@ RogueGPT describes implemented functionality rather than a completed empirical e
 | Understand the methodology | [Read the paper](https://arxiv.org/abs/2404.03021) |
 | Use the dataset | [Request access on Zenodo](https://doi.org/10.5281/zenodo.18703137) (current version: [`23053786`](https://doi.org/10.5281/zenodo.23053786)) |
 | Extend the corpus | Fork, add models, submit a PR |
-| Participate in the study | [JudgeGPT Survey](https://judgegpt.streamlit.app/) |
+| Participate in the study | [JudgeGPT 2.0](https://judgegpt.alexloth.com/) ([legacy 2026 study](https://judgegpt.streamlit.app/)) |
 | Contact the authors | [alexander.loth@stud.fra-uas.de](mailto:alexander.loth@stud.fra-uas.de) |
+| Web app support / takedown | [support@alexloth.com](mailto:support@alexloth.com) |
 
 ### Expert Survey
 We are conducting a follow-up study to gather expert perspectives on AI-driven disinformation risks and mitigation strategies. If you have expertise in AI, policy, or journalism, we invite your participation:

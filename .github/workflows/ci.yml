@@ -65,3 +65,28 @@ jobs:
       - name: Run ruff
         run: |
           ruff check . --ignore E501
+
+  web:
+    name: Typecheck & build Next.js 2.0 Web Studio
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install dependencies
+        working-directory: web
+        run: npm ci
+
+      - name: Typecheck
+        working-directory: web
+        run: npm run typecheck
+
+      - name: Build production bundle
+        working-directory: web
+        run: npm run build
