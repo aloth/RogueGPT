@@ -14,6 +14,7 @@ import {
 import CorpusDashboard from "@/components/CorpusDashboard";
 import GeneratorStudio from "@/components/GeneratorStudio";
 import ManualRssConsole from "@/components/ManualRssConsole";
+import PapersModal from "@/components/PapersModal";
 import type { PromptEngineConfig } from "@/lib/types";
 
 type TabId = "generator" | "corpus" | "manual-rss";
@@ -34,6 +35,7 @@ export default function StudioShell({ config }: StudioShellProps) {
   const [activeTab, setActiveTab] = useState<TabId>("generator");
   const [health, setHealth] = useState<HealthInfo | null>(null);
   const [signingOut, setSigningOut] = useState(false);
+  const [papersOpen, setPapersOpen] = useState(false);
   const [injectedSeed, setInjectedSeed] = useState<{
     text: string;
     languageCode?: string;
@@ -187,15 +189,15 @@ export default function StudioShell({ config }: StudioShellProps) {
               </span>
             </div>
 
-            <a
-              href="https://arxiv.org/abs/2601.21963"
-              target="_blank"
-              rel="noreferrer"
-              className="hidden xl:inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-[#111114] px-2.5 py-1.5 text-xs text-zinc-300 hover:border-zinc-700 hover:text-white"
+            <button
+              type="button"
+              onClick={() => setPapersOpen(true)}
+              data-action="open-papers-modal"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-800 bg-[#111114] px-2.5 py-1.5 text-xs text-zinc-300 transition hover:border-orange-500/40 hover:bg-orange-500/10 hover:text-white cursor-pointer"
             >
               <BookOpen className="h-3.5 w-3.5 text-orange-400" />
-              arXiv
-            </a>
+              <span>Papers &amp; Cite</span>
+            </button>
 
             <a
               href="https://github.com/aloth/RogueGPT"
@@ -291,6 +293,8 @@ export default function StudioShell({ config }: StudioShellProps) {
           </div>
         </div>
       </footer>
+      {/* Papers & Cite Modal */}
+      <PapersModal open={papersOpen} onClose={() => setPapersOpen(false)} />
     </div>
   );
 }

@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RogueGPT: Controlled AI News Stimulus Generation</title>
-<meta name="description" content="Modular multi-model framework for controllable AI news stimuli in misinformation research. Multilingual, full provenance, CLI and MCP server.">
+<title>RogueGPT 2.0: Controlled AI News Stimulus Generation</title>
+<meta name="description" content="RogueGPT 2.0: Next.js 15 Stimulus Studio, Corpus Observatory, verified Creative Commons RSS ingestion, Python CLI, and MCP server for news authenticity research.">
 <link rel="canonical" href="https://aloth.github.io/RogueGPT/">
-<meta property="og:title" content="RogueGPT: Controlled AI News Stimulus Generation">
-<meta property="og:description" content="Modular multi-model framework for reproducible AI news stimuli. Agent-based simulation, red-teaming and human-perception research. The generator half of the JudgeGPT pipeline.">
+<meta property="og:title" content="RogueGPT 2.0: Controlled AI News Stimulus Generation">
+<meta property="og:description" content="Modular multi-model framework for reproducible AI news stimuli with Next.js 15 Stimulus Studio, Corpus Observatory, open-license RSS ingestion, CLI, and MCP server.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aloth.github.io/RogueGPT/">
 <meta property="og:image" content="https://aloth.github.io/RogueGPT/assets/social-preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="RogueGPT: Controlled AI News Stimulus Generation">
-<meta name="twitter:description" content="Modular multi-model framework for controllable AI news stimuli in misinformation research. CLI and MCP server.">
+<meta name="twitter:title" content="RogueGPT 2.0: Controlled AI News Stimulus Generation">
+<meta name="twitter:description" content="Next.js 15 Stimulus Studio, Corpus Observatory, verified CC RSS ingestion, Python CLI, and MCP server for misinformation research.">
 <meta name="twitter:image" content="https://aloth.github.io/RogueGPT/assets/social-preview.jpg">
 <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
 <script type="application/ld+json">
@@ -21,13 +21,14 @@
   "@context": "https://schema.org",
   "@type": "SoftwareSourceCode",
   "name": "RogueGPT",
+  "version": "2.0.0",
   "applicationCategory": "https://schema.org/DeveloperApplication",
-  "programmingLanguage": "Python",
-  "runtimePlatform": "Python 3",
+  "programmingLanguage": ["Python", "TypeScript"],
+  "runtimePlatform": "Python 3, Next.js 15",
   "operatingSystem": "Cross-platform",
   "author": { "@type": "Person", "name": "Alexander Loth", "url": "https://alexloth.com/" },
   "image": "https://aloth.github.io/RogueGPT/assets/social-preview.jpg",
-  "description": "RogueGPT is a modular multi-model framework for generating controllable AI news stimuli for misinformation research. Agent-based simulation seeding, red-teaming and human-perception studies across multiple LLM families, multilingual with full provenance.",
+  "description": "RogueGPT 2.0 is a modular multi-model framework for generating controllable AI news stimuli for misinformation research, combining a Next.js 15 Stimulus Studio and Corpus Observatory with verified Creative Commons RSS ingestion, a Python CLI, and an MCP server.",
   "url": "https://aloth.github.io/RogueGPT/",
   "codeRepository": "https://github.com/aloth/RogueGPT",
   "downloadUrl": "https://pypi.org/project/roguegpt/",
@@ -36,62 +37,101 @@
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "identifier": "https://doi.org/10.21105/joss.11219",
   "citation": [
-    { "@type": "ScholarlyArticle", "name": "RogueGPT: A Controlled Stimulus Generation Framework for News Authenticity Research", "url": "https://doi.org/10.21105/joss.11219" },
-    { "@type": "ScholarlyArticle", "name": "Industrialized Deception: The Collateral Effects of LLM-Generated Misinformation on Digital Ecosystems", "url": "https://arxiv.org/abs/2601.21963" },
-    { "@type": "ScholarlyArticle", "name": "Eroding the Truth-Default: A Causal Analysis of Human Susceptibility to Foundation Model Hallucinations and Disinformation in the Wild", "url": "https://arxiv.org/abs/2601.22871" },
-    { "@type": "ScholarlyArticle", "url": "https://arxiv.org/abs/2404.03021" },
-    { "@type": "Dataset", "name": "RogueGPT stimulus dataset", "url": "https://doi.org/10.5281/zenodo.18703137" }
+    {
+      "@type": "ScholarlyArticle",
+      "name": "RogueGPT: A Controlled Stimulus Generation Framework for News Authenticity Research",
+      "identifier": "10.21105/joss.11219",
+      "url": "https://doi.org/10.21105/joss.11219"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "RogueGPT as Agentic Infrastructure: Seeding Cross-Lingual Misinformation Simulations and Red-Teaming Social Media Agents",
+      "identifier": "10.18420/inf2026_20",
+      "url": "https://doi.org/10.18420/inf2026_20"
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Industrialized Deception: The Collateral Effects of LLM-Generated Misinformation on Digital Ecosystems",
+      "identifier": "10.1145/3774905.3795471",
+      "url": "https://doi.org/10.1145/3774905.3795471"
+    },
+    {
+      "@type": "Dataset",
+      "name": "RogueGPT Stimulus Corpus: A Multilingual LLM-Generated News Dataset (v1.2.1)",
+      "identifier": "10.5281/zenodo.23053786",
+      "url": "https://doi.org/10.5281/zenodo.23053786",
+      "sameAs": "https://doi.org/10.5281/zenodo.18703137"
+    }
   ],
-  "sameAs": ["https://doi.org/10.21105/joss.11219", "https://doi.org/10.5281/zenodo.18703137", "https://github.com/aloth/JudgeGPT"]
+  "sameAs": [
+    "https://roguegpt.alexloth.com",
+    "https://doi.org/10.21105/joss.11219",
+    "https://doi.org/10.18420/inf2026_20",
+    "https://doi.org/10.1145/3774905.3795471",
+    "https://doi.org/10.5281/zenodo.23053786",
+    "https://doi.org/10.5281/zenodo.18703137",
+    "https://judgegpt.alexloth.com",
+    "https://github.com/aloth/JudgeGPT"
+  ]
 }
 </script>
 <style>
-:root{--ink:#18181b;--muted:#52525b;--accent:#ea580c;--bg:#f7f7fa;--card:#fff}
+:root{--ink:#18181b;--muted:#52525b;--accent:#ea580c;--accent-soft:#fff7ed;--bg:#f7f7fa;--card:#fff;--border:#e4e4e7}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
-.wrap{max-width:880px;margin:0 auto;padding:0 24px}
+.wrap{max-width:940px;margin:0 auto;padding:0 24px}
 .hero{text-align:center;padding:42px 24px 36px}
-.hero-pipe{display:inline-flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:18px;padding:7px 14px;background:#fff;border:1px solid #e4e4e7;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--ink)}
+.hero-logo{width:64px;height:64px;border-radius:16px;margin:0 auto 16px;display:block;box-shadow:0 10px 26px rgba(9,9,11,0.22)}
+.hero-pipe{display:inline-flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:18px;padding:7px 14px;background:#fff;border:1px solid var(--border);border-radius:999px;font-size:12.5px;font-weight:600;color:var(--ink)}
 .hero-pipe a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink)}
 .hero-pipe a:hover{color:var(--accent)}
 .hero-pipe img{width:20px;height:20px;border-radius:5px;display:block}
 .hero-pipe .arr{color:#a1a1aa;font-weight:400}
-h1{font-size:clamp(30px,5.6vw,42px);line-height:1.14;margin-bottom:12px;letter-spacing:-1px}
+.version-pill{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;padding:4px 12px;border-radius:999px;background:var(--accent-soft);border:1px solid #fed7aa;color:#9a3412;font-size:12px;font-weight:700;letter-spacing:.02em}
+h1{font-size:clamp(30px,5.6vw,44px);line-height:1.13;margin-bottom:12px;letter-spacing:-1px}
 h1 span{color:var(--accent)}
-.hero p.lead{font-size:clamp(15.5px,2.2vw,18px);color:var(--muted);max-width:620px;margin:0 auto 16px}
-.hero-cta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;font-weight:700;font-size:15px;padding:11px 24px;border-radius:12px;text-decoration:none}
+.hero p.lead{font-size:clamp(15.5px,2.2vw,18px);color:var(--muted);max-width:680px;margin:0 auto 14px}
+.badges{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.hero-cta{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--ink);color:#fff;font-weight:700;font-size:14.5px;padding:11px 22px;border-radius:12px;text-decoration:none;transition:transform .12s ease,opacity .12s ease}
+.btn:hover{opacity:.92}
+.btn.primary{background:var(--accent);color:#fff}
 .btn.alt{background:#fff;color:var(--ink);border:1.5px solid #d4d4d8}
-.hero-image{max-width:100%;margin-top:34px;border-radius:16px}
-.hero-terminal{max-width:660px;width:100%;margin:22px auto 0;background:#18181b;border:1px solid #27272a;border-radius:14px;overflow:hidden;text-align:left;box-shadow:0 18px 46px rgba(9,9,11,0.18)}
+.console-note{font-size:12.5px;color:var(--muted);margin-top:10px}
+.hero-terminal{max-width:720px;width:100%;margin:24px auto 0;background:#18181b;border:1px solid #27272a;border-radius:14px;overflow:hidden;text-align:left;box-shadow:0 18px 46px rgba(9,9,11,0.18)}
 .hero-term-bar{background:#27272a;padding:9px 14px;display:flex;align-items:center;gap:7px}
 .hero-term-dot{width:10px;height:10px;border-radius:50%}
 .hero-term-bar span{flex:1;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;color:#a1a1aa}
-.hero-term-body{padding:14px 18px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.65;color:#f4f4f5;overflow-x:auto}
+.hero-term-body{padding:15px 18px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;line-height:1.65;color:#f4f4f5;overflow-x:auto}
 .hero-term-body .p{color:#fb923c}.hero-term-body .k{color:#93c5fd}.hero-term-body .s{color:#fde68a}.hero-term-body .m{color:#a1a1aa}
-@media(max-width:600px){.hero{padding:32px 16px 28px}.hero-term-body{font-size:11.5px;padding:12px 14px}.hero-pipe{border-radius:14px;padding:7px 12px;font-size:12px;gap:7px}}
-.features{padding:40px 0}
-.features h2{text-align:center;font-size:30px;margin-bottom:8px}
-.subtitle{text-align:center;color:var(--muted);margin-bottom:38px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
-.card{background:var(--card);border-radius:16px;padding:26px;border:1px solid #e8edf3}
-.card .icon{font-size:30px;margin-bottom:10px}
+.features{padding:44px 0 32px}
+.features h2,.papers-section h2{text-align:center;font-size:30px;margin-bottom:8px;letter-spacing:-0.5px}
+.subtitle{text-align:center;color:var(--muted);margin-bottom:32px;max-width:680px;margin-left:auto;margin-right:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{background:var(--card);border-radius:16px;padding:24px;border:1px solid var(--border)}
+.card .tag{display:inline-block;margin-bottom:10px;padding:3px 9px;border-radius:6px;background:var(--accent-soft);color:#9a3412;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em}
 .card h3{font-size:17px;margin-bottom:6px}
-.card p{font-size:15px;color:var(--muted)}
-.users{max-width:680px;margin:10px auto 0;padding:24px 28px;background:#fff;border-radius:12px;border:1px solid #e8edf3;font-size:15px;color:var(--muted)}
-.cta{text-align:center;padding:50px 24px}
-.paper{text-align:center;padding:0 24px 40px;color:var(--muted);font-size:15px}
-.paper a{color:var(--accent)}
-.cite{max-width:680px;margin:0 auto 44px;padding:26px 28px;background:var(--card);border-radius:16px;border:1px solid #e8edf3}
+.card p{font-size:14.5px;color:var(--muted)}
+.users{margin:22px auto 0;padding:22px 26px;background:#fff;border-radius:14px;border:1px solid var(--border);font-size:14.5px;color:var(--muted)}
+.papers-section{padding:36px 0 28px}
+.paper-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.paper-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.paper-venue{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.03em}
+.paper-card h3{font-size:15.5px;line-height:1.35;margin-top:4px;margin-bottom:6px}
+.paper-meta{font-size:13px;color:var(--muted)}
+.paper-links{display:flex;flex-wrap:wrap;gap:8px;padding-top:10px;border-top:1px solid #f4f4f5;font-size:12.5px}
+.paper-links a{color:var(--accent);text-decoration:none;font-weight:600;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.paper-links a:hover{text-decoration:underline}
+.cite{margin:16px auto 38px;padding:26px 28px;background:var(--card);border-radius:16px;border:1px solid var(--border)}
 .cite h2{font-size:22px;margin-bottom:6px;text-align:center}
-.cite p{font-size:15px;color:var(--muted);text-align:center;margin-bottom:16px}
-.install{max-width:480px;margin:18px auto 6px;text-align:left}
-.install pre{background:var(--card);border:1px solid #e4e4e7;border-radius:10px;padding:13px 15px;overflow-x:auto;font-size:13.5px;line-height:1.6;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-word}
-@media(max-width:600px){.hero{padding:40px 18px 28px}.install pre{font-size:12.5px}}
-.cite pre{background:var(--bg);border-radius:10px;padding:16px;overflow-x:auto;font-size:13px;line-height:1.5;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
-.hero-logo{width:64px;height:64px;border-radius:16px;margin:0 auto 16px;display:block;box-shadow:0 10px 26px rgba(9,9,11,0.22)}
-footer{text-align:center;padding:40px 24px;color:var(--muted);font-size:14px;border-top:1px solid #e8edf3}
+.cite p{font-size:14.5px;color:var(--muted);text-align:center;margin-bottom:16px}
+.cite pre{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:16px;overflow-x:auto;font-size:12.5px;line-height:1.55;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.cta{text-align:center;padding:12px 24px 44px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+footer{text-align:center;padding:34px 24px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--border)}
 footer a{color:var(--accent);text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media(max-width:680px){.paper-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.hero{padding:32px 16px 26px}.hero-term-body{font-size:11.5px;padding:12px 14px}.hero-pipe{border-radius:14px;padding:7px 12px;font-size:12px;gap:7px}.cite{padding:20px 16px}}
 </style>
 </head>
 <body>
@@ -101,75 +141,160 @@ footer a{color:var(--accent);text-decoration:none}
   <div class="hero-pipe" aria-label="Research pipeline">
     <a href="https://aloth.github.io/cred-1/"><img src="https://aloth.github.io/cred-1/assets/logo.svg" alt="" width="20" height="20">CRED-1</a>
     <span class="arr">&rarr;</span>
-    <a href="https://aloth.github.io/RogueGPT/"><img src="assets/logo.svg" alt="" width="20" height="20">RogueGPT</a>
+    <a href="https://aloth.github.io/RogueGPT/"><img src="assets/logo.svg" alt="" width="20" height="20">RogueGPT 2.0</a>
     <span class="arr">&rarr;</span>
-    <a href="https://aloth.github.io/JudgeGPT/"><img src="https://aloth.github.io/JudgeGPT/assets/logo.svg" alt="" width="20" height="20">JudgeGPT</a>
+    <a href="https://judgegpt.alexloth.com"><img src="https://aloth.github.io/JudgeGPT/assets/logo.svg" alt="" width="20" height="20">JudgeGPT 2.0</a>
   </div>
+  <br>
+  <div class="version-pill">RogueGPT 2.0 &middot; Next.js 15 Studio + Python CLI + MCP Server</div>
   <h1>Controlled AI news stimuli,<br><span>built for research.</span></h1>
-  <p class="lead">Modular, model-agnostic framework for generating reproducible AI news stimuli under controlled experimental conditions - connecting static generation with agent-based simulation.</p>
-  <p><a href="https://doi.org/10.21105/joss.11219"><img src="https://joss.theoj.org/papers/10.21105/joss.11219/status.svg" alt="Published in the Journal of Open Source Software: 10.21105/joss.11219" height="20"></a></p>
-  <div class="hero-cta">
-    <a href="https://github.com/aloth/RogueGPT" class="btn">View on GitHub</a>
-    <a href="https://doi.org/10.21105/joss.11219" class="btn alt">Read the Paper</a>
+  <p class="lead">Modular, model-agnostic framework for generating reproducible AI news stimuli under controlled experimental conditions: Next.js 15 Stimulus Studio, Corpus Observatory, verified Creative Commons RSS ingestion, CLI, and MCP server.</p>
+  <div class="badges">
+    <a href="https://doi.org/10.21105/joss.11219"><img src="https://joss.theoj.org/papers/10.21105/joss.11219/status.svg" alt="Published in the Journal of Open Source Software: 10.21105/joss.11219" height="20"></a>
   </div>
-  <div class="hero-terminal" aria-label="RogueGPT install and provenance output example">
+  <div class="hero-cta">
+    <a href="https://roguegpt.alexloth.com" class="btn primary">Launch Studio 2.0</a>
+    <a href="https://github.com/aloth/RogueGPT" class="btn">View on GitHub</a>
+    <a href="https://judgegpt.alexloth.com" class="btn alt">JudgeGPT 2.0 Study</a>
+  </div>
+  <p class="console-note">Note: <strong>roguegpt.alexloth.com</strong> is a protected research console guarded by an Edge Auth Gate for authorized stimulus authoring.</p>
+  <div class="hero-terminal" aria-label="RogueGPT install, open-license RSS ingestion, and provenance output example">
     <div class="hero-term-bar">
       <div class="hero-term-dot" style="background:#f87171"></div>
       <div class="hero-term-dot" style="background:#fbbf24"></div>
       <div class="hero-term-dot" style="background:#34d399"></div>
-      <span>roguegpt CLI &middot; MCP Server</span>
+      <span>roguegpt CLI &middot; MCP Server &middot; Open-License RSS</span>
     </div>
     <div class="hero-term-body">
-      <div><span class="p">$</span> pip install roguegpt <span class="m"># or "roguegpt[mcp]"</span></div>
-      <div style="margin-top:6px"><span class="p">$</span> roguegpt retrieve --model gpt-4o --lang en --limit 1 --json</div>
+      <div><span class="p">$</span> pip install roguegpt <span class="m"># or "roguegpt[mcp]" for the MCP server</span></div>
+      <div style="margin-top:6px"><span class="p">$</span> roguegpt ingest-rss --langs en de fr es --per-feed 2 --dry-run</div>
+      <div style="margin-top:6px"><span class="p">$</span> roguegpt retrieve --model openai_gpt-4o_2024-08-06 --lang en --n 1 --json</div>
       <div class="m">{</div>
-      <div>&nbsp;&nbsp;<span class="k">"model"</span>: <span class="s">"gpt-4o"</span>, <span class="k">"language"</span>: <span class="s">"en"</span>, <span class="k">"style"</span>: <span class="s">"bbc"</span>,</div>
-      <div>&nbsp;&nbsp;<span class="k">"format"</span>: <span class="s">"headline"</span>, <span class="k">"source_type"</span>: <span class="s">"machine"</span>,</div>
-      <div>&nbsp;&nbsp;<span class="k">"provenance"</span>: <span class="s">"prompt_engine.json#v1.5"</span></div>
+      <div>&nbsp;&nbsp;<span class="k">"MachineModel"</span>: <span class="s">"openai_gpt-4o_2024-08-06"</span>, <span class="k">"ISOLanguage"</span>: <span class="s">"en"</span>,</div>
+      <div>&nbsp;&nbsp;<span class="k">"Origin"</span>: <span class="s">"Machine"</span>, <span class="k">"IsFake"</span>: <span class="s">true</span>, <span class="k">"License"</span>: <span class="s">"CC BY 4.0"</span>,</div>
+      <div>&nbsp;&nbsp;<span class="k">"IngestedVia"</span>: <span class="s">"mcp"</span></div>
       <div class="m">}</div>
     </div>
   </div>
 </section>
 
 <section class="features wrap">
-  <h2>From static generation to agentic campaigns</h2>
-  <p class="subtitle">An extensible architecture across LLM families, languages, styles and formats.</p>
+  <h2>What is new in RogueGPT 2.0</h2>
+  <p class="subtitle">From static generation to a full-stack, license-audited stimulus workstation connecting human-perception studies with agentic simulations.</p>
   <div class="grid">
-    <div class="card"><div class="icon">🤖</div><h3>Multi-Model</h3><p>Model-agnostic across GPT-4, LLaMA, Mistral and DeepSeek - not locked to a single generator like GROVER.</p></div>
-    <div class="card"><div class="icon">🌍</div><h3>Multilingual & Controllable</h3><p>Generate across languages, journalistic styles and content formats with parameter-rich control.</p></div>
-    <div class="card"><div class="icon">🕸️</div><h3>Agent-Based Simulation</h3><p>Standardizes the "seeding" phase of misinformation diffusion models for reproducible experiments.</p></div>
-    <div class="card"><div class="icon">🔗</div><h3>Full Provenance</h3><p>Every stimulus is tracked end-to-end, linking generation to human-perception data in JudgeGPT.</p></div>
+    <div class="card">
+      <div class="tag">Next.js 15 Studio</div>
+      <h3>Stimulus Studio</h3>
+      <p>Interactive combinatorial prompt matrix across 47 configured models, 4 languages (EN, DE, FR, ES), 5 journalistic styles per language, and 3 formats behind an Edge Auth Gate.</p>
+    </div>
+    <div class="card">
+      <div class="tag">Live Analytics</div>
+      <h3>Corpus Observatory</h3>
+      <p>Inspect MongoDB Atlas distributions across models, languages, veracity labels, and public-display license compliance with instant filtering and seed handoff.</p>
+    </div>
+    <div class="card">
+      <div class="tag">Verified CC Feeds</div>
+      <h3>Open-License RSS Ingestion</h3>
+      <p>Single-writer pipeline (<code>roguegpt ingest-rss</code>) ingests fresh excerpts from verified Creative Commons and CC0 news feeds with explicit attribution and optional matched AI counterparts.</p>
+    </div>
+    <div class="card">
+      <div class="tag">Python CLI &amp; MCP</div>
+      <h3>Agentic Infrastructure</h3>
+      <p>Scriptable CLI and Model Context Protocol (MCP) server standardize seeding for cross-lingual misinformation simulations and red-teaming of social media agents.</p>
+    </div>
+    <div class="card">
+      <div class="tag">Full Provenance</div>
+      <h3>Linked to JudgeGPT 2.0</h3>
+      <p>Every fragment records model, prompt, language, style, license, and ingestion channel, linking directly to human-perception experiments at <a href="https://judgegpt.alexloth.com" style="color:var(--accent);text-decoration:none;font-weight:600">judgegpt.alexloth.com</a>.</p>
+    </div>
+    <div class="card">
+      <div class="tag">Reproducibility</div>
+      <h3>Versioned Zenodo Corpus</h3>
+      <p>Frozen 2026 Streamlit snapshot stays archived on branch <code>v1-streamlit</code> (tag <code>v1.5.1</code>), while the multilingual dataset is archived at Zenodo (v1.2.1).</p>
+    </div>
   </div>
-  <div class="users"><strong>Built for four communities:</strong> misinformation researchers needing controlled stimuli, red-teamers stress-testing detectors, agent-based simulation researchers needing reproducible seeds, and human-factors researchers studying perception.</div>
+  <div class="users"><strong>Built for four communities:</strong> misinformation researchers needing controlled stimuli linked to perception data, red-teamers stress-testing detectors and agents, agent-based simulation researchers needing reproducible seeds, and human-factors researchers studying news authenticity perception.</div>
+</section>
+
+<section class="papers-section wrap">
+  <h2>Peer-Reviewed Papers &amp; Dataset</h2>
+  <p class="subtitle">Published 2026 research documenting the RogueGPT software architecture, MCP agentic infrastructure, digital ecosystem analysis, and stimulus corpus.</p>
+  <div class="paper-grid">
+    <article class="paper-card">
+      <div>
+        <div class="paper-venue">JOSS 2026 &middot; Primary Software Paper</div>
+        <h3>RogueGPT: A Controlled Stimulus Generation Framework for News Authenticity Research</h3>
+        <p class="paper-meta">Alexander Loth, Martin Kappes, Marc-Oliver Pahl. Journal of Open Source Software, 11(125), 11219 (2026).</p>
+      </div>
+      <div class="paper-links">
+        <a href="https://doi.org/10.21105/joss.11219">DOI: 10.21105/joss.11219</a>
+      </div>
+    </article>
+
+    <article class="paper-card">
+      <div>
+        <div class="paper-venue">GI INFORMATIK 2026 &middot; LNI Vol. P-384</div>
+        <h3>RogueGPT as Agentic Infrastructure: Seeding Cross-Lingual Misinformation Simulations and Red-Teaming Social Media Agents</h3>
+        <p class="paper-meta">Alexander Loth, Martin Kappes, Marc-Oliver Pahl. INFORMATIK 2026: Digitale Resilienz, pp. 291-310.</p>
+      </div>
+      <div class="paper-links">
+        <a href="https://doi.org/10.18420/inf2026_20">DOI: 10.18420/inf2026_20</a>
+      </div>
+    </article>
+
+    <article class="paper-card">
+      <div>
+        <div class="paper-venue">ACM WWW '26 Companion</div>
+        <h3>Industrialized Deception: The Collateral Effects of LLM-Generated Misinformation on Digital Ecosystems</h3>
+        <p class="paper-meta">Alexander Loth, Martin Kappes, Marc-Oliver Pahl. Companion Proceedings of the ACM Web Conference 2026, pp. 295-302.</p>
+      </div>
+      <div class="paper-links">
+        <a href="https://doi.org/10.1145/3774905.3795471">DOI: 10.1145/3774905.3795471</a>
+        <a href="https://arxiv.org/abs/2601.21963">arXiv:2601.21963</a>
+      </div>
+    </article>
+
+    <article class="paper-card">
+      <div>
+        <div class="paper-venue">Zenodo Dataset &middot; Version 1.2.1</div>
+        <h3>RogueGPT Stimulus Corpus: A Multilingual LLM-Generated News Dataset (v1.2.1)</h3>
+        <p class="paper-meta">Alexander Loth (2026). Archived multilingual corpus with full generation provenance metadata.</p>
+      </div>
+      <div class="paper-links">
+        <a href="https://doi.org/10.5281/zenodo.23053786">v1.2.1: 10.5281/zenodo.23053786</a>
+        <a href="https://doi.org/10.5281/zenodo.18703137">Concept: 10.5281/zenodo.18703137</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="cite">
+    <h2>Citation</h2>
+    <p>RogueGPT is published in the Journal of Open Source Software. If you use it in your research, please cite:</p>
+    <pre>@article{loth2026roguegptjoss,
+  author    = {Loth, Alexander and Kappes, Martin and Pahl, Marc-Oliver},
+  title     = {{RogueGPT}: A Controlled Stimulus Generation Framework for News Authenticity Research},
+  journal   = {Journal of Open Source Software},
+  year      = {2026},
+  volume    = {11},
+  number    = {125},
+  pages     = {11219},
+  publisher = {The Open Journal},
+  doi       = {10.21105/joss.11219},
+  url       = {https://doi.org/10.21105/joss.11219}
+}</pre>
+  </div>
 </section>
 
 <section class="cta">
+  <a href="https://roguegpt.alexloth.com" class="btn primary">Open RogueGPT 2.0 Studio</a>
   <a href="https://github.com/aloth/RogueGPT" class="btn">View on GitHub</a>
-  <a href="https://github.com/aloth/JudgeGPT" class="btn alt">Explore JudgeGPT</a>
+  <a href="https://judgegpt.alexloth.com" class="btn alt">Explore JudgeGPT 2.0</a>
 </section>
-
-<section class="cite">
-  <h2>Citation</h2>
-  <p>RogueGPT is published in the Journal of Open Source Software. If you use it, please cite:</p>
-  <pre>@article{loth2026roguegptjoss,
-    author    = {Loth, Alexander and Kappes, Martin and Pahl, Marc-Oliver},
-    title     = {{RogueGPT}: A Controlled Stimulus Generation Framework for
-                 News Authenticity Research},
-    journal   = {Journal of Open Source Software},
-    year      = {2026},
-    volume    = {11},
-    number    = {125},
-    pages     = {11219},
-    publisher = {The Open Journal},
-    doi       = {10.21105/joss.11219},
-    url       = {https://doi.org/10.21105/joss.11219}
-}</pre>
-</section>
-
-<p class="paper">Paper: <a href="https://doi.org/10.21105/joss.11219">JOSS 11(125), 11219</a> · Related: <a href="https://arxiv.org/abs/2404.03021">Survey (arXiv:2404.03021)</a> · <a href="https://arxiv.org/abs/2601.21963">Industrialized Deception (2601.21963)</a> · <a href="https://arxiv.org/abs/2601.22871">Eroding the Truth-Default (2601.22871)</a> · Data: <a href="https://doi.org/10.5281/zenodo.18703138">Zenodo</a></p>
 
 <footer>
-  <p>RogueGPT by <a href="https://alexloth.com/">Alexander Loth</a> · <a href="https://github.com/aloth/RogueGPT">GitHub</a> · <a href="https://mastodon.social/@xlth">Mastodon</a></p>
+  <p>RogueGPT by <a href="https://alexloth.com/">Alexander Loth</a> &middot; <a href="https://alexloth.com/research/publications/">Publications</a> &middot; <a href="https://pypi.org/project/roguegpt/">PyPI</a> &middot; <a href="https://github.com/aloth/RogueGPT">GitHub</a> &middot; <a href="https://mastodon.social/@xlth">Mastodon</a></p>
 </footer>
 
 </body>

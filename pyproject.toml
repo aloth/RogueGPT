@@ -38,8 +38,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-app = [
-    "streamlit>=1.30",
+llm = [
     "openai>=1.0",
 ]
 mcp = [
@@ -65,9 +64,10 @@ DOI            = "https://doi.org/10.5281/zenodo.20681920"
 
 # ── Package ──────────────────────────────────────────────────────────────────
 # All code lives in the roguegpt package, so an install adds one top-level name
-# instead of generic modules such as core and cli. prompt_engine.json ships as
-# package data next to roguegpt/core.py. app.py (Streamlit) and the cli.py and
-# mcp_server.py shims stay in the source checkout only.
+# instead of generic modules such as core and cli. prompt_engine.json and
+# open_license_feeds.json ship as package data next to roguegpt/core.py. The
+# root cli.py, mcp_server.py, and generate_batch.py shims stay in the source
+# checkout only; the legacy Streamlit app.py is archived on branch v1-streamlit.
 [tool.setuptools]
 packages = ["roguegpt"]
 
@@ -85,7 +85,7 @@ markers      = [
 # ── coverage ─────────────────────────────────────────────────────────────────
 [tool.coverage.run]
 source = ["."]
-omit   = ["tests/*", "app.py", "generate_batch.py", "venv/*", ".venv/*"]
+omit   = ["tests/*", "generate_batch.py", "venv/*", ".venv/*"]
 
 [tool.coverage.report]
 exclude_lines = [

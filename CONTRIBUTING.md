@@ -35,12 +35,12 @@ python3 -m venv venv
 source venv/bin/activate         # Windows: venv\Scripts\activate
 
 # Install in editable mode with all dev extras
-pip install -e ".[dev,mcp,app]"
+pip install -e ".[dev,mcp,llm]"
 ```
 
 The `[dev]` extra installs `pytest`, `pytest-cov`, and `pytest-mock`.
-The `[mcp]` extra installs the MCP SDK for the MCP server (`roguegpt-mcp`, code in `roguegpt/mcp_server.py`). All code lives in the `roguegpt/` package; `cli.py`, `mcp_server.py` and `generate_batch.py` in the repository root are thin shims that keep the documented `python3 cli.py` commands working.
-The `[app]` extra installs `streamlit` and `openai` for `app.py`.
+The `[mcp]` extra installs the MCP SDK for the MCP server (`roguegpt-mcp`, code in `roguegpt/mcp_server.py`). All code lives in the `roguegpt/` package; `cli.py`, `mcp_server.py`, and `generate_batch.py` in the repository root are thin shims that keep the documented `python3 cli.py` commands working.
+The `[llm]` extra installs `openai` for batch generation (`generate_batch.py`). The web studio lives in `web/` (Next.js 15); the legacy Streamlit `app.py` is archived on branch `v1-streamlit`.
 
 ### Configuration
 
@@ -50,12 +50,7 @@ For tests or runtime use, set the MongoDB URI:
 export ROGUEGPT_MONGO_URI="mongodb+srv://user:pass@cluster.mongodb.net/?retryWrites=true&w=majority"
 ```
 
-Alternatively, for the Streamlit app, create `.streamlit/secrets.toml`:
-
-```toml
-[mongo]
-connection = "mongodb+srv://user:pass@cluster.mongodb.net/..."
-```
+For the Next.js 2.0 Web Studio in `web/`, configure `web/.env.local` (see `web/.env.example`).
 
 ---
 

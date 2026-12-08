@@ -67,24 +67,24 @@ RogueGPT is the stimulus generation component of the [JudgeGPT](https://github.c
 RogueGPT follows a three-layer architecture that separates data logic from interfaces:
 
 ```
-┌──────────────────────────────────────────────────────┐
-│                   Interfaces                         │
-│  ┌───────────┐  ┌───────────┐  ┌──────────────────┐  │
-│  │  app.py   │  │  cli.py   │  │  mcp_server.py   │  │
-│  │ Streamlit │  │ Terminal  │  │  MCP Protocol    │  │
-│  └─────┬─────┘  └─────┬─────┘  └────────┬─────────┘  │
-│        └──────────────┼─────────────────┘            │
-│                  ┌────┴────┐                         │
-│                  │ core.py │                         │
-│                  │  Data   │                         │
-│                  │  Layer  │                         │
-│                  └────┬────┘                         │
-│               ┌───────┴────────┐                     │
-│               │    MongoDB     │                     │
-│               │ realorfake.    │                     │
-│               │ fragments      │                     │
-│               └────────────────┘                     │
-└──────────────────────────────────────────────────────┘
+┌────────────────────────────────────────────────────────────────┐
+│                          Interfaces                            │
+│  ┌────────────────┐  ┌───────────────┐  ┌───────────────────┐  │
+│  │ web/ (Next.js) │  │ roguegpt CLI  │  │   roguegpt-mcp    │  │
+│  │ Studio 2.0     │  │ Terminal / CI │  │   MCP Protocol    │  │
+│  └───────┬────────┘  └───────┬───────┘  └─────────┬─────────┘  │
+│          └───────────────────┼────────────────────┘            │
+│                         ┌────┴────┐                            │
+│                         │ core.py │                            │
+│                         │  Data   │                            │
+│                         │  Layer  │                            │
+│                         └────┬────┘                            │
+│                      ┌───────┴────────┐                        │
+│                      │    MongoDB     │                        │
+│                      │ realorfake.    │                        │
+│                      │ fragments      │                        │
+│                      └────────────────┘                        │
+└────────────────────────────────────────────────────────────────┘
 ```
 
 | Component | Purpose |
@@ -94,8 +94,9 @@ RogueGPT follows a three-layer architecture that separates data logic from inter
 | **`roguegpt/weekly_ingest.py`** | Single-writer verified Creative Commons RSS/Atom ingestion pipeline (`roguegpt ingest-rss`) backed by `open_license_feeds.json`. |
 | **`roguegpt/cli.py`** | Command-line interface for scripted ingestion, open-license RSS sync, retrieval, and dataset inspection. |
 | **`roguegpt/mcp_server.py`** | [Model Context Protocol](https://modelcontextprotocol.io/) server exposing `ingest_fragment` (with optional license/attribution fields) and `retrieve_fragments` as tools for AI agent integration. |
-| **`app.py`** | Legacy Streamlit web interface preserved for 2026 study reproducibility (frozen on branch `v1-streamlit`). |
 | **`roguegpt/prompt_engine.json`** | Declarative configuration defining prompt templates, model identifiers, languages, styles, and formats. |
+
+(The legacy Streamlit interface `app.py` used during the 2026 studies is preserved on branch [`v1-streamlit`](https://github.com/aloth/RogueGPT/tree/v1-streamlit) and tag `v1.5.1`.)
 
 ## Dataset
 
@@ -211,16 +212,17 @@ Full references are in the accompanying paper.
 ```bash
 pip install roguegpt            # command-line interface: roguegpt
 pip install "roguegpt[mcp]"     # plus the MCP server: roguegpt-mcp
+pip install "roguegpt[llm]"     # plus OpenAI SDK for batch generation
 ```
 
-### From source (needed for the Streamlit interface)
+### From source
 
 ```bash
 git clone https://github.com/aloth/RogueGPT.git
 cd RogueGPT
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev,mcp,llm]"
 ```
 
 ### Configuration
@@ -231,12 +233,7 @@ Set the MongoDB connection string as an environment variable:
 export ROGUEGPT_MONGO_URI="mongodb+srv://user:pass@cluster.mongodb.net/?retryWrites=true&w=majority"
 ```
 
-Alternatively, for the Streamlit interface, configure `.streamlit/secrets.toml`:
-
-```toml
-[mongo]
-connection = "mongodb+srv://user:pass@cluster.mongodb.net/..."
-```
+For the Next.js 2.0 Web Studio in `web/`, copy `web/.env.example` to `web/.env.local` and configure `MONGODB_URI` and the Edge Auth Gate credentials.
 
 ## Usage
 
@@ -258,11 +255,13 @@ docker run -p 3000:3000 -e MONGODB_URI="mongodb+srv://..." roguegpt-web
 
 ### Legacy Web Interface (Streamlit, branch `v1-streamlit`)
 
+The frozen 2026 Streamlit interface (`app.py`) is archived on branch [`v1-streamlit`](https://github.com/aloth/RogueGPT/tree/v1-streamlit) and tag `v1.5.1`:
+
 ```bash
+git checkout v1-streamlit
+pip install -e ".[app]"
 streamlit run app.py
 ```
-
-Provides two modes: **Generator** (automated, template-driven generation across parameter combinations) and **Manual Data Entry** (for human-sourced fragments).
 
 ### Command-Line Interface
 
